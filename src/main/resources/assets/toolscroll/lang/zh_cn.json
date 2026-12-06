@@ -7,6 +7,7 @@
 
     "entry.tooltipscroll.canscroll": "启用滚轮",
     "entry.tooltipscroll.usewasd": "启用WASD",
+    "entry.tooltipscroll.tooltiplocation": "工具提示位置",
     "entry.tooltipscroll.startontop": "从顶部开始显示",
     "entry.tooltipscroll.resetonunlock": "未悬停时重置位置",
     "entry.tooltipscroll.uselshift": "使用左Shift键",
@@ -18,7 +19,8 @@
 
     "entrytooltip.tooltipscroll.canscroll": "允许使用鼠标滚轮移动工具提示。",
     "entrytooltip.tooltipscroll.usewasd": "允许使用WASD键移动工具提示。",
-    "entrytooltip.tooltipscroll.startontop": "当工具提示超出屏幕时，从顶部开始显示内容。",
+    "entrytooltip.tooltipscroll.tooltiplocation": "工具提示出现的位置。\n跟随鼠标：原版行为。\n固定：始终在固定位置展开，可用滚轮或WASD移动。\n垂直居中：在屏幕上垂直居中，过高时贴顶显示。",
+    "entrytooltip.tooltipscroll.startontop": "当工具提示超出屏幕时，从顶部开始显示内容。（仅跟随鼠标模式生效）",
     "entrytooltip.tooltipscroll.resetonunlock": "当工具提示不可见时重置其位置。",
     "entrytooltip.tooltipscroll.uselshift": "使用左Shift键进行水平移动。（不受键盘影响）",
     "entrytooltip.tooltipscroll.invertxscroll": "反转工具提示水平移动时的方向。",
@@ -26,6 +28,10 @@
     "entrytooltip.tooltipscroll.scrollspeed": "使用鼠标滚动时工具提示的移动速度。",
     "entrytooltip.tooltipscroll.scrollspeedkeys": "使用键盘滚动时工具提示的移动速度。",
     "entrytooltip.tooltipscroll.smoothness": "工具提示的移动速度。\n范围为[0.05 - 1]，1是即时性的。",
+
+    "location.tooltipscroll.follow_mouse": "跟随鼠标",
+    "location.tooltipscroll.fixed": "固定",
+    "location.tooltipscroll.vertically_centered": "垂直居中",
 
     "key.tooltipscroll.moveUp": "使工具提示向上移动",
     "key.tooltipscroll.moveDown": "使工具提示向下移动",

@@ -25,6 +25,12 @@ public abstract class GuiGraphicsExtractorMixin {
     @Shadow @Final
     private Matrix3x2fStack pose;
 
+    @Shadow
+    public abstract int guiWidth ();
+
+    @Shadow
+    public abstract int guiHeight ();
+
     // Allows tooltips to be moved with keybinds.
 	// It's just a QOL feature because some menus are scrollable and would be moved by the scroll wheel.
 	@Inject (
@@ -37,20 +43,45 @@ public abstract class GuiGraphicsExtractorMixin {
 		ScrollTracker.setItem(lines);
 	}
 
-	// Moves the tooltip once it has been positioned, because start-on-top needs to know where vanilla placed it.
+	// Moves the tooltip once it has been positioned, because the location options need to know where vanilla placed it.
 	@Inject(
         method = "tooltip",
         at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;", shift = At.Shift.AFTER)
 	)
-	private void editXY (Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @org.jspecify.annotations.Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci, @Local(ordinal = 6) LocalIntRef effectiveX, @Local(ordinal = 7) LocalIntRef effectiveY) {
-        ScrollTracker.alignToTop(effectiveY.get());
+	private void editXY (Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @org.jspecify.annotations.Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci, @Local(ordinal = 4) int tooltipWidth, @Local(ordinal = 5) int tooltipHeight, @Local(ordinal = 6) LocalIntRef effectiveX, @Local(ordinal = 7) LocalIntRef effectiveY) {
+		int unmodifiedX = effectiveX.get();
+		int unmodifiedY = effectiveY.get();
 
-        if (Options.matrixMode) {
-            this.pose.translate(ScrollTracker.getXOffset(), ScrollTracker.getYOffset()); // Reverted by vanilla's own popMatrix().
-            return;
-        }
+		if (Options.tooltipLocation == Options.TooltipLocation.FOLLOW_MOUSE) {
+			ScrollTracker.alignToTop(unmodifiedY);
 
-		effectiveX.set(effectiveX.get() + ScrollTracker.getXOffset());
-		effectiveY.set(effectiveY.get() + ScrollTracker.getYOffset());
+			if (Options.matrixMode) {
+				this.pose.translate(ScrollTracker.getXOffset(), ScrollTracker.getYOffset()); // Reverted by vanilla's own popMatrix().
+				return;
+			}
+
+			effectiveX.set(unmodifiedX + ScrollTracker.getXOffset());
+			effectiveY.set(unmodifiedY + ScrollTracker.getYOffset());
+			return;
+		}
+
+		int targetX;
+		int targetY;
+		if (Options.tooltipLocation == Options.TooltipLocation.FIXED) {
+			targetX = ScrollTracker.getFixedX(this.guiWidth(), tooltipWidth);
+			targetY = ScrollTracker.getFixedY(this.guiHeight(), tooltipHeight);
+		}
+		else {
+			targetX = ScrollTracker.getCenteredX(this.guiWidth(), tooltipWidth);
+			targetY = ScrollTracker.getCenteredY(this.guiHeight(), tooltipHeight);
+		}
+
+		if (Options.matrixMode) {
+			this.pose.translate(targetX - unmodifiedX, targetY - unmodifiedY); // Reverted by vanilla's own popMatrix().
+			return;
+		}
+
+		effectiveX.set(targetX);
+		effectiveY.set(targetY);
 	}
 }
