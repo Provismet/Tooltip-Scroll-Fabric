@@ -48,7 +48,7 @@ public abstract class GuiGraphicsExtractorMixin {
         method = "tooltip",
         at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;pushMatrix()Lorg/joml/Matrix3x2fStack;", shift = At.Shift.AFTER)
 	)
-	private void editXY (Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @org.jspecify.annotations.Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci, @Local(ordinal = 4) int tooltipWidth, @Local(ordinal = 5) int tooltipHeight, @Local(ordinal = 6) LocalIntRef effectiveX, @Local(ordinal = 7) LocalIntRef effectiveY) {
+	private void editXY (Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci, @Local(name = "w") int tooltipWidth, @Local(name = "h") int tooltipHeight, @Local(name = "x") LocalIntRef effectiveX, @Local(name = "y") LocalIntRef effectiveY) {
 		int unmodifiedX = effectiveX.get();
 		int unmodifiedY = effectiveY.get();
 
