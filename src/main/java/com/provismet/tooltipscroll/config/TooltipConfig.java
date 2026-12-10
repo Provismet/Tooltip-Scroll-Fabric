@@ -19,6 +19,13 @@ public class TooltipConfig {
         ConfigCategory general = builder.getOrCreateCategory(Component.translatable("category.tooltipscroll.general"));
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
+        general.addEntry(entryBuilder.startEnumSelector(Component.translatable("entry.tooltipscroll.tooltiplocation"), Options.TooltipLocation.class, Options.tooltipLocation)
+            .setDefaultValue(Options.TooltipLocation.FOLLOW_MOUSE)
+            .setTooltip(Component.translatable("entrytooltip.tooltipscroll.tooltiplocation"))
+            .setEnumNameProvider(value -> Component.translatable("location.tooltipscroll." + ((Options.TooltipLocation)value).id()))
+            .setSaveConsumer(newValue -> Options.tooltipLocation = newValue)
+            .build());
+
         general.addEntry(entryBuilder.startBooleanToggle(Component.translatable("entry.tooltipscroll.canscroll"), Options.canScroll)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("entrytooltip.tooltipscroll.canscroll"))
