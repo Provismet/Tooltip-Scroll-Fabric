@@ -154,13 +154,13 @@ public class ScrollTracker {
     private static int clampX (int x, int guiWidth, int tooltipWidth) {
         int minimum = TOP_MARGIN - tooltipWidth;
         int maximum = Math.max(minimum, guiWidth - TOP_MARGIN);
-        return Mth.clamp(x, minimum, maximum);
+        return Math.clamp(x, minimum, maximum);
     }
 
     private static int clampY (int y, int guiHeight, int tooltipHeight) {
         int minimum = TOP_MARGIN - tooltipHeight;
         int maximum = Math.max(minimum, guiHeight - TOP_MARGIN);
-        return Mth.clamp(y, minimum, maximum);
+        return Math.clamp(y, minimum, maximum);
     }
 
 		// Takes the y position that the tooltip would have without any offset from this mod.

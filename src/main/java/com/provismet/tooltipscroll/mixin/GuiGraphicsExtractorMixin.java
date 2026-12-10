@@ -37,7 +37,7 @@ public abstract class GuiGraphicsExtractorMixin {
 		method = "tooltip",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;positionTooltip(IIIIII)Lorg/joml/Vector2ic;")
 	)
-	public void applyTracker (Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @org.jspecify.annotations.Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
+	public void applyTracker (Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int linesBeforeExtraSpace, CallbackInfo ci) {
 		ScrollTracker.unlock();
 		ScrollTracker.update();
 		ScrollTracker.setItem(lines);

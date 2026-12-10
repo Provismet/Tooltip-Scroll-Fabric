@@ -67,7 +67,7 @@ public abstract class Options {
         .addInteger("centerX", () -> centerX, val -> centerX = val)
         .addInteger("scrollSpeed", () -> ScrollTracker.scrollSize, val -> ScrollTracker.scrollSize = Math.max(1, val))
         .addInteger("keyboardScrollSpeed", () -> ScrollTracker.scrollSizeKeyboard, val -> ScrollTracker.scrollSizeKeyboard = Math.max(1, val))
-        .addDouble("scrollSmoothness", () -> ScrollTracker.smoothnessModifier, val -> ScrollTracker.smoothnessModifier = Mth.clamp(val, 0.05, 1.0))
+        .addDouble("scrollSmoothness", () -> ScrollTracker.smoothnessModifier, val -> ScrollTracker.smoothnessModifier = Math.clamp(val, 0.05, 1.0))
         .addBoolean("matrixCompatibilityMode", () -> matrixMode, val -> matrixMode = val);
 
     public static void saveJSON () {
