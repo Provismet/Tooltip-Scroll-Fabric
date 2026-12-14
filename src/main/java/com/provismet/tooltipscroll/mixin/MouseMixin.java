@@ -9,18 +9,22 @@ import com.provismet.tooltipscroll.ScrollTracker;
 import com.provismet.tooltipscroll.TooltipScrollClient;
 
 import org.lwjgl.glfw.GLFW;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Mouse.class)
 public class MouseMixin {
-    // This will affect *every* use of the mouse wheel and alter the tracker accordingly.
-    // Has no impact from a blackbox perspective though since the tooltip position will be reset when selecting an item.
-    @Inject(method = "onMouseScroll(JDD)V", at = @At("HEAD"))
-    private void trackWheel (long window, double horizontal, double vertical, CallbackInfo info) {
+    @ModifyExpressionValue(method = "onMouseScroll(JDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;mouseScrolled(DDDD)Z"))
+    private boolean trackWheel (boolean consumed, @Local(argsOnly = true, ordinal = 0) double horizontal, @Local(argsOnly = true, ordinal = 1) double vertical) {
+        if (!consumed) moveTooltip(horizontal, vertical);
+        return consumed;
+    }
+
+    @Unique
+    private void moveTooltip (double horizontal, double vertical) {
         if (!Options.canScroll) return;
 
         long mcHandle = MinecraftClient.getInstance().getWindow().getHandle();
